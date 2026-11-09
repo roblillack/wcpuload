@@ -1,0 +1,13 @@
+[package]
+name = "wcpuload"
+version = "0.1.0"
+edition = "2024"
+description = "CPU usage monitor for Wayland, shown as a minimized window's icon and title (port of WMCPULoad)"
+license = "GPL-2.0-or-later"
+
+[dependencies]
+iconlets = { path = "../iconlets" }
+
+[profile.release]
+strip = true
+lto = true

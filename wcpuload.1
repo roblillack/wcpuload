@@ -1,0 +1,72 @@
+.Dd $Mdocdate$
+.Dt WCPULOAD 1
+.Os
+.Sh NAME
+.Nm wcpuload
+.Nd show CPU usage as a minimized Wayland window's icon and title
+.Sh SYNOPSIS
+.Nm
+.Op Fl bnw
+.Op Fl a Ar percent
+.Op Fl c Ar cpu
+.Op Fl d Ar display
+.Op Fl i Ar interval
+.Op Fl l Ar color
+.Sh DESCRIPTION
+.Nm
+shows the CPU usage as its window icon, in large LCD-style digits above a
+chart of the last 16 readings, and as its window title.
+It requests to be minimized on startup, and again whenever its window is
+activated, e.g. by restoring it, and asks to be left out of window
+switchers where the compositor supports KDE's
+.Sy org_kde_plasma_shell
+protocol.
+Setting the icon requires compositor support for the
+.Sy xdg-toplevel-icon-v1
+protocol.
+.Sh OPTIONS
+.Bl -tag -width Ds
+.It Fl a Ar percent
+Alarm mode: turn the backlight on while usage is at least
+.Ar percent .
+.It Fl b
+Turn the backlight on.
+.It Fl c Ar cpu
+Monitor CPU number
+.Ar cpu ,
+from 0 to 99, instead of all CPUs.
+.It Fl d Ar display
+Connect to the Wayland display socket
+.Ar display
+instead of
+.Ev WAYLAND_DISPLAY .
+.It Fl i Ar interval
+Update every
+.Ar interval
+seconds instead of every second.
+.It Fl l Ar color
+Use
+.Ar color
+for the backlight instead of green.
+Colors are X11 color names such as
+.Ql steel blue ,
+or given as
+.Ql #RRGGBB
+or
+.Ql rgb:RR/GG/BB .
+.It Fl n
+Do not count time spent in niced processes as busy.
+.It Fl w
+Behave like a normal window: do not request minimization on startup or
+when activated, and do not skip window switchers.
+The window shows the same icon.
+.El
+.Sh FILES
+.Bl -tag -width Ds
+.It Pa /proc/stat
+CPU time counters.
+.El
+.Sh AUTHORS
+.Nm
+is a port of WMCPULoad, written by
+.An Seiichi SATO Aq Mt ssato@sh.rim.or.jp .
