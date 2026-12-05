@@ -6,14 +6,29 @@
 
 mod cpu;
 
+use std::cell::Cell;
 use std::collections::VecDeque;
-use std::time::Duration;
+use std::rc::Rc;
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use cpu::Cpu;
 use iconlets::{Iconlet, Image, Status, parse_color};
 
 /// Number of bars in the chart.
 const HISTORY: usize = 16;
+
+/// How long activating the icon turns the backlight on.
+const FLASH: Duration = Duration::from_secs(3);
+
+/// Which update `interval` seconds long the wall clock is in. Regular
+/// updates come right after each multiple of the interval, so each falls in
+/// a tick of its own; updates in between, after activating the icon, don't.
+fn tick(interval: u64) -> u64 {
+    let now = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap_or_default();
+    now.as_secs() / interval
+}
 
 static BACKLIGHT_ON: &str = include_str!("../icons/backlight_on.xpm");
 static BACKLIGHT_OFF: &str = include_str!("../icons/backlight_off.xpm");
@@ -127,20 +142,38 @@ fn main() {
     let mut cpu = Cpu::new(cpu_number, ignore_nice).unwrap_or_else(|e| iconlet.die(e));
     let art = Art::load(light);
     let mut history = VecDeque::with_capacity(HISTORY + 1);
+    let mut sampled = None;
+    // Activating the icon turns the backlight on for a moment, like clicking
+    // WMCPULoad toggled it.
+    let flash_until = Rc::new(Cell::new(None::<Instant>));
+    let flash = flash_until.clone();
     iconlet
         .interval(Duration::from_secs(interval))
+        .on_activate(move || {
+            flash.set(Some(Instant::now() + FLASH));
+            Some(FLASH)
+        })
         .run(move || {
-            let usage = cpu.usage();
-            history.push_front(usage);
-            history.truncate(HISTORY);
+            // Sample once per interval, also when updating in between.
+            let now = tick(interval);
+            if sampled != Some(now) {
+                sampled = Some(now);
+                history.push_front(cpu.usage());
+                history.truncate(HISTORY);
+            }
+            let usage = history[0];
+            let flashing = flash_until
+                .get()
+                .is_some_and(|until| Instant::now() < until);
             // Alarm mode turns the backlight on while usage is high.
-            let lit = backlight || alarm.is_some_and(|a| usage >= a);
+            let lit = backlight || flashing || alarm.is_some_and(|a| usage >= a);
             Status {
                 title: match cpu_number {
                     Some(n) => format!("CPU {n}: {usage}%"),
                     None => format!("CPU: {usage}%"),
                 },
                 icon: art.face(&history, cpu_number, lit),
+                tooltip: String::new(),
             }
         });
 }

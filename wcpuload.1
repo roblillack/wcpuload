@@ -16,8 +16,15 @@
 .Nm
 shows the CPU usage as its window icon, in large LCD-style digits above a
 chart of the last 16 readings, and as its window title.
-It requests to be minimized on startup, and again whenever its window is
-activated, e.g. by restoring it, and asks to be left out of window
+Where the compositor supports the
+.Sy xx-iconlet-v1
+protocol,
+.Nm
+declares its window an iconlet, which the compositor keeps minimized and out
+of window lists and switchers; activating its icon then turns the backlight
+on for three seconds.
+Otherwise it requests to be minimized on startup, and again whenever its
+window is activated, e.g. by restoring it, and asks to be left out of window
 switchers where the compositor supports KDE's
 .Sy org_kde_plasma_shell
 protocol.
@@ -57,8 +64,8 @@ or
 .It Fl n
 Do not count time spent in niced processes as busy.
 .It Fl w
-Behave like a normal window: do not request minimization on startup or
-when activated, and do not skip window switchers.
+Behave like a normal window: do not declare it an iconlet, do not request
+minimization on startup or when activated, and do not skip window switchers.
 The window shows the same icon.
 .El
 .Sh FILES
