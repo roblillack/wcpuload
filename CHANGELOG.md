@@ -10,6 +10,8 @@ While pre-1.0, the minor version is bumped for breaking changes.
 
 ## [Unreleased] - ReleaseDate
 
+## [0.1.0] - 2026-12-05
+
 First release.
 
 ### Added
@@ -23,4 +25,5 @@ First release.
   `-l color`, `-n` and `-w`, and a man page.
 
 <!-- next-url -->
-[Unreleased]: https://github.com/roblillack/wcpuload/commits/HEAD
+[Unreleased]: https://github.com/roblillack/wcpuload/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/roblillack/wcpuload/commits/v0.1.0
