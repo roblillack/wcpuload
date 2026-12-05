@@ -5,16 +5,18 @@ window icon shows WMCPULoad's LCD-style face — the current usage in large
 digits and a chart of the last 16 readings — and its window title the usage
 as text, e.g. `CPU: 23%`.
 
+![wcpuload in canoe](screenshot.png)
+
 A Rust port of WMCPULoad by Seiichi SATO, from the
 [Window Maker dockapps collection](https://repo.or.cz/dockapps.git), using its
-original pixmaps, built on the [iconlets](../iconlets) crate.
+original pixmaps, built on the [iconlets](https://github.com/roblillack/iconlets) crate.
 X11 icon pixmap hints are replaced by the
 [`xdg-toplevel-icon-v1`](https://wayland.app/protocols/xdg-toplevel-icon-v1)
 protocol, so the compositor must support it (COSMIC, KWin, …). Without it,
 wcpuload still runs, but only the window title shows the usage.
 
 Where the compositor has the
-[xx-iconlet-v1](../iconlets#the-xx-iconlet-v1-protocol) protocol (canoe),
+[xx-iconlet-v1](https://github.com/roblillack/iconlets#the-xx-iconlet-v1-protocol) protocol (canoe),
 wcpuload declares its window an iconlet, which the compositor keeps minimized
 and out of window lists and switchers. Activating its icon (double-clicking
 it, in canoe) then turns the backlight on for three seconds.
@@ -55,10 +57,12 @@ Linux only; usage comes from `/proc/stat`.
 
 ## Building
 
-Needs the [iconlets](../iconlets) crate checked out next to this one.
-
+    git clone https://github.com/roblillack/wcpuload
+    cd wcpuload
     cargo build --release
+
+The binary ends up in `target/release/wcpuload`.
 
 ## License
 
-GPL-2.0-or-later, like WMCPULoad.
+GPL-2.0-or-later, like WMCPULoad. See [COPYING](COPYING).

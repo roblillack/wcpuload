@@ -1,4 +1,4 @@
-.Dd $Mdocdate$
+.Dd December 5, 2026
 .Dt WCPULOAD 1
 .Os
 .Sh NAME
@@ -44,8 +44,10 @@ Monitor CPU number
 from 0 to 99, instead of all CPUs.
 .It Fl d Ar display
 Connect to the Wayland display socket
-.Ar display
-instead of
+.Ar display ,
+a name in
+.Ev XDG_RUNTIME_DIR
+or an absolute path, instead of the one in
 .Ev WAYLAND_DISPLAY .
 .It Fl i Ar interval
 Update every
@@ -73,7 +75,12 @@ The window shows the same icon.
 .It Pa /proc/stat
 CPU time counters.
 .El
+.Sh SEE ALSO
+.Lk https://github.com/roblillack/iconlets
 .Sh AUTHORS
-.Nm
-is a port of WMCPULoad, written by
+.An -nosplit
+WMCPULoad was written by
 .An Seiichi SATO Aq Mt ssato@sh.rim.or.jp .
+.Nm ,
+its Wayland port, was written by
+.An Robert Lillack Aq Mt rob@lillack.net .
